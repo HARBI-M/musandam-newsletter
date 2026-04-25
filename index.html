@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدى مسندم الصحي | Musandam Health Echo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0d6b4f;
+      --primary-dark: #084d39;
+      --primary-light: #1a8a65;
+      --gold: #c9a227;
+      --gold-light: #e8c547;
+      --gold-dark: #a07d1a;
+      --teal: #0e8a7a;
+      --white: #ffffff;
+      --light-bg: #f4f9f7;
+      --light-gray: #e8f0ed;
+      --text-dark: #1a2e25;
+      --text-medium: #3d5a4e;
+      --text-light: #6b8f80;
+      --border: #c5ddd5;
+      --shadow: 0 4px 20px rgba(13,107,79,0.12);
+      --shadow-lg: 0 8px 40px rgba(13,107,79,0.18);
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--light-bg);
+      color: var(--text-dark);
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    body.en-mode {
+      direction: ltr;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* ===== LANGUAGE TOGGLE ===== */
+    .lang-bar {
+      background: var(--primary-dark);
+      padding: 8px 24px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: white;
+      padding: 5px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--primary-dark);
+    }
+
+    .lang-btn:hover:not(.active) {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--teal) 100%);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      border-bottom: 2px solid rgba(201,162,39,0.3);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.1), transparent);
+      flex-wrap: nowrap;
+    }
+
+    .header-logo-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 0 0 auto;
+      padding: 0 20px;
+      order: 3;
+    }
+
+    .header-logo-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex: 0 0 auto;
+      padding: 0 20px;
+      order: 1;
+    }
+    
+    .header-title-block {
+      order: 2;
+    }
+
+    .header-logo-right img,
+    .header-logo-left img {
+      height: 90px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+      transition: transform 0.3s ease;
+      background: transparent !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .header-logo-right img:hover,
+    .header-logo-left img:hover {
+      transform: scale(1.08);
+    }
+
+    .moh-logo {
+      height: 90px !important;
+    }
+
+    .oman2040-logo {
+      height: 85px !important;
+    }
+
+    .header-title-block {
+      text-align: center;
+      flex: 1;
+    }
+
+    .header-title-block h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1.1;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      letter-spacing: -0.5px;
+    }
+
+    .header-title-block .subtitle-ar {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.9);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-title-block .subtitle-en {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      font-weight: 400;
+      margin-top: 1px;
+    }
+
+    .header-title-block .issuer {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 4px;
+    }
+
+
+
+    /* ===== NAVIGATION ===== */
+    .main-nav {
+      background: rgba(0,0,0,0.2);
+      padding: 0 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .main-nav::-webkit-scrollbar { display: none; }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      white-space: nowrap;
+      justify-content: center;
+    }
+
+    .nav-list li a {
+      display: block;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-list li a:hover {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold-light);
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      height: 480px;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to left, rgba(8,77,57,0.85) 0%, rgba(8,77,57,0.5) 50%, rgba(0,0,0,0.1) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 40px 60px;
+    }
+
+    .hero-content {
+      max-width: 500px;
+      text-align: right;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--primary-dark);
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-content h2 {
+      font-size: 3rem;
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+      margin-bottom: 8px;
+    }
+
+    .hero-content .hero-en {
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-content p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .hero-tagline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-light);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .hero-tagline::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--gold-light);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background: white;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: white;
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-title-en {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(to right, var(--gold), var(--primary));
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text {
+      background: white;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.95;
+      color: #1a1a1a;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-card {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      color: white;
+      box-shadow: var(--shadow-lg);
+      border-left: 6px solid var(--gold);
+    }
+
+    .about-card h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--gold-light);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .about-card p {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      opacity: 1;
+      color: rgba(255,255,255,0.95);
+    }
+
+    /* ===== DIRECTOR MESSAGE ===== */
+    .director-section {
+      background: linear-gradient(135deg, #f0f8f4, #e8f5ef);
+    }
+
+    .director-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 40px;
+      align-items: start;
+      border-right: 5px solid var(--gold);
+    }
+
+    .director-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(13,107,79,0.3);
+    }
+
+    .director-content h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .director-content .director-title {
+      font-size: 0.88rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .director-content p {
+      font-size: 0.97rem;
+      line-height: 1.9;
+      color: var(--text-medium);
+      margin-bottom: 12px;
+    }
+
+    .director-signature {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 16px;
+      font-style: italic;
+    }
+
+    /* ===== VISION & MISSION ===== */
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .vm-card {
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .vm-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .vm-card.vision {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+    }
+
+    .vm-card.mission {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: var(--primary-dark);
+    }
+
+    .vm-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .vm-card h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .vm-card .vm-en {
+      font-size: 0.85rem;
+      opacity: 0.75;
+      margin-bottom: 20px;
+    }
+
+    .vm-card p {
+      font-size: 0.97rem;
+      line-height: 1.8;
+      opacity: 0.95;
+    }
+
+    /* ===== ORG STRUCTURE ===== */
+    .org-container {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .org-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .org-box {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 16px 40px;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .org-connector {
+      width: 2px;
+      height: 32px;
+      background: var(--border);
+      margin: 0 auto;
+    }
+
+    .org-departments {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .org-dept {
+      background: var(--light-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .org-dept:hover {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #e8f5ef, #d4ede4);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .org-dept .dept-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .org-dept .dept-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.4;
+    }
+
+    .org-dept .dept-en {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* ===== ACHIEVEMENTS ===== */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .achievement-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+      transition: all 0.3s;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-top-color: var(--gold);
+    }
+
+    .achievement-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(13,107,79,0.25);
+    }
+
+    .achievement-card h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .achievement-card p {
+      font-size: 0.88rem;
+      color: var(--text-medium);
+      line-height: 1.7;
+    }
+
+    .achievement-stat {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    /* ===== PHOTO GALLERY ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--primary-dark), var(--teal));
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    .gallery-item:first-child {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      gap: 8px;
+    }
+
+    .gallery-placeholder i {
+      font-size: 2.5rem;
+      opacity: 0.7;
+    }
+
+    .gallery-placeholder span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8,77,57,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay i {
+      font-size: 2rem;
+      color: white;
+    }
+
+    /* ===== NEXT YEAR PLAN ===== */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .plan-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      border-right: 4px solid var(--teal);
+      transition: all 0.3s;
+    }
+
+    .plan-card:hover {
+      transform: translateX(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .plan-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .plan-card h4 {
+      font-size: 0.97rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .plan-card p {
+      font-size: 0.85rem;
+      color: var(--text-medium);
+      line-height: 1.6;
+    }
+
+    /* ===== NEWS SECTION ===== */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .news-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .news-img {
+      height: 160px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .news-body {
+      padding: 20px;
+    }
+
+    .news-tag {
+      display: inline-block;
+      background: var(--light-bg);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .news-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .news-card p {
+      font-size: 0.83rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .news-date {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== HEALTH TIPS ===== */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .tip-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tip-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary-light), transparent);
+      border-radius: 0 var(--radius-lg) 0 80px;
+      opacity: 0.15;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .tip-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      margin: 0 auto 16px;
+      box-shadow: 0 4px 16px rgba(13,107,79,0.25);
+    }
+
+    .tip-card h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .tip-card p {
+      font-size: 0.87rem;
+      color: var(--text-medium);
+      line-height: 1.7;
+    }
+
+    /* ===== PUBLIC AWARENESS ===== */
+    .awareness-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .awareness-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .awareness-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .awareness-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .awareness-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .awareness-header .awareness-en {
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+
+    .awareness-list {
+      list-style: none;
+    }
+
+    .awareness-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--light-gray);
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      line-height: 1.6;
+    }
+
+    .awareness-list li:last-child { border-bottom: none; }
+
+    .awareness-list li::before {
+      content: '✓';
+      color: var(--primary);
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ===== RESOURCES ===== */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .resource-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      transition: all 0.3s;
+      border-bottom: 3px solid var(--border);
+    }
+
+    .resource-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-bottom-color: var(--primary);
+    }
+
+    .resource-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .resource-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .resource-card p {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    /* ===== FAQ ===== */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      transition: background 0.3s;
+    }
+
+    .faq-question:hover {
+      background: var(--light-bg);
+    }
+
+    .faq-question.active {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+    }
+
+    .faq-question i {
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      margin-right: 12px;
+    }
+
+    .faq-question.active i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-answer.open {
+      max-height: 300px;
+    }
+
+    .faq-answer-inner {
+      padding: 20px 24px;
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      line-height: 1.8;
+      border-top: 1px solid var(--light-gray);
+    }
+
+    /* ===== SUBSCRIBE ===== */
+    .subscribe-section {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--teal));
+      padding: 64px 0;
+      text-align: center;
+    }
+
+    .subscribe-section h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .subscribe-section p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 32px;
+    }
+
+    .subscribe-form {
+      display: flex;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+      justify-content: center;
+    }
+
+    .subscribe-input {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: 30px;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      text-align: right;
+    }
+
+    .subscribe-btn {
+      padding: 14px 28px;
+      background: var(--gold);
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 30px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 16px rgba(201,162,39,0.4);
+      white-space: nowrap;
+    }
+
+    .subscribe-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .contact-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+    }
+
+    .contact-icon.email { background: linear-gradient(135deg, #0d6b4f, #1a8a65); }
+    .contact-icon.phone { background: linear-gradient(135deg, #0e8a7a, #1aafa0); }
+    .contact-icon.whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+
+    .contact-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      font-weight: 600;
+    }
+
+    /* ===== CLOSING ===== */
+    .closing-section {
+      background: linear-gradient(135deg, #f0f8f4, #e8f5ef);
+      padding: 64px 0;
+      text-align: center;
+    }
+
+    .closing-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .closing-card .closing-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .closing-card h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+
+    .closing-card p {
+      font-size: 0.97rem;
+      color: var(--text-medium);
+      line-height: 1.9;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: var(--primary-dark);
+      color: white;
+      padding: 24px 0;
+      text-align: center;
+    }
+
+    .footer-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logos img {
+      height: 44px;
+      filter: brightness(0) invert(1);
+      opacity: 0.7;
+    }
+
+    .footer-logos .oman2040-footer {
+      background: rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 4px 8px;
+      filter: none;
+    }
+
+    .footer-text {
+      font-size: 0.82rem;
+      opacity: 0.7;
+      line-height: 1.8;
+    }
+
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+      margin: 16px 0;
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 32px;
+      left: 32px;
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .back-to-top:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+    }
+
+    /* ===== LANGUAGE SWITCHING ===== */
+    .ar-text { display: block; }
+    .en-text { display: none; }
+
+    body.en-mode .ar-text { display: none; }
+    body.en-mode .en-text { display: block; }
+    body.en-mode .director-card { border-right: none; border-left: 5px solid var(--gold); }
+    body.en-mode .plan-card { border-right: none; border-left: 4px solid var(--teal); }
+    body.en-mode .hero-content { text-align: left; }
+    body.en-mode .hero-overlay { justify-content: flex-start; }
+    
+    /* Hide Arabic title and swap logos in English mode */
+    body.en-mode .header-title-block h1 { display: none; }
+    body.en-mode .ar-logo-left { display: none !important; }
+    body.en-mode .ar-logo-right { display: none !important; }
+    body.en-mode .en-logo-left { display: flex !important; }
+    body.en-mode .en-logo-right { display: flex !important; }
+    body.en-mode .hero-tagline::before { display: none; }
+    body.en-mode .hero-tagline::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--gold-light);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .achievements-grid, .tips-grid { grid-template-columns: repeat(2, 1fr); }
+      .org-departments { grid-template-columns: repeat(2, 1fr); }
+      .resources-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .header-top { flex-direction: column; gap: 12px; padding: 16px; }
+      .header-title-block h1 { font-size: 1.8rem; }
+      .hero { height: 350px; }
+      .hero-content h2 { font-size: 2rem; }
+      .about-grid, .vm-grid, .awareness-grid, .contact-grid { grid-template-columns: 1fr; }
+      .director-card { grid-template-columns: 1fr; text-align: center; }
+      .achievements-grid, .tips-grid, .news-grid, .plan-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:first-child { grid-column: span 2; }
+      .resources-grid { grid-template-columns: repeat(2, 1fr); }
+      .org-departments { grid-template-columns: repeat(2, 1fr); }
+      .subscribe-form { flex-direction: column; }
+      .header-right-placeholder { display: none; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+      margin-left: 6px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.7; }
+    }
+
+    /* ===== SCROLL INDICATOR ===== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 4px;
+      height: 0%;
+      background: linear-gradient(to bottom, var(--gold), var(--primary));
+      z-index: 9999;
+      transition: height 0.1s;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- Language Bar -->
+<div class="lang-bar">
+  <span style="color:rgba(255,255,255,0.6); font-size:0.8rem;">
+    <span class="ar-text">تغيير اللغة:</span>
+    <span class="en-text">Language:</span>
+  </span>
+  <button class="lang-btn active" id="btnAr" onclick="setLang('ar')">العربية</button>
+  <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+</div>
+
+<div class="site-header">
+    <div class="header-top">
+    <!-- Center: Title -->
+    <div class="header-title-block">
+      <h1 class="ar-text">صدى مسندم الصحي <span class="pulse-dot"></span></h1>
+      <div class="subtitle-ar ar-text">نحو مجتمع صحي وآمن</div>
+      <div class="subtitle-en en-text">Musandam Health Echo — Towards a Healthy & Safe Community</div>
+      <div class="issuer ar-text">دائرة مراقبة الأمراض والوقاية منها — محافظة مسندم</div>
+      <div class="issuer en-text">Directorate of Disease Surveillance and Prevention — Musandam Governorate</div>
+    </div>
+  </div>
+  <!-- Navigation -->
+  <nav class="main-nav">
+    <ul class="nav-list">
+      <li><a href="#welcome"><i class="fas fa-home"></i> <span class="ar-text">الرئيسية</span><span class="en-text">Home</span></a></li>
+      <li><a href="#about"><i class="fas fa-info-circle"></i> <span class="ar-text">عن الدائرة</span><span class="en-text">About</span></a></li>
+      <li><a href="#vision"><i class="fas fa-eye"></i> <span class="ar-text">الرؤية والرسالة</span><span class="en-text">Vision</span></a></li>
+      <li><a href="#structure"><i class="fas fa-sitemap"></i> <span class="ar-text">الهيكل التنظيمي</span><span class="en-text">Structure</span></a></li>
+      <li><a href="#achievements"><i class="fas fa-trophy"></i> <span class="ar-text">الإنجازات</span><span class="en-text">Achievements</span></a></li>
+      <li><a href="#gallery"><i class="fas fa-images"></i> <span class="ar-text">معرض الصور</span><span class="en-text">Gallery</span></a></li>
+      <li><a href="#plan"><i class="fas fa-calendar-alt"></i> <span class="ar-text">خطة العام</span><span class="en-text">Plan</span></a></li>
+      <li><a href="#news"><i class="fas fa-newspaper"></i> <span class="ar-text">الأخبار</span><span class="en-text">News</span></a></li>
+      <li><a href="#tips"><i class="fas fa-heartbeat"></i> <span class="ar-text">النصائح</span><span class="en-text">Tips</span></a></li>
+      <li><a href="#awareness"><i class="fas fa-bullhorn"></i> <span class="ar-text">التوعية</span><span class="en-text">Awareness</span></a></li>
+      <li><a href="#resources"><i class="fas fa-link"></i> <span class="ar-text">الموارد</span><span class="en-text">Resources</span></a></li>
+      <li><a href="#faq"><i class="fas fa-question-circle"></i> <span class="ar-text">الأسئلة</span><span class="en-text">FAQ</span></a></li>
+      <li><a href="#contact"><i class="fas fa-phone-alt"></i> <span class="ar-text">التواصل</span><span class="en-text">Contact</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="welcome">
+  <img src="newsletter_hero.jpg" alt="صدى مسندم الصحي" class="hero-img">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <div class="hero-badge ar-text">🏥 الإصدار السنوي 2026</div>
+      <div class="hero-badge en-text">🏥 Annual Edition 2026</div>
+      <h2 class="ar-text">صدى مسندم الصحي</h2>
+      <h2 class="en-text">Musandam Health Echo</h2>
+      <div class="hero-en ar-text">Musandam Health Echo</div>
+      <p class="ar-text">نشرة دورية سنوية تصدرها دائرة مراقبة الأمراض والوقاية منها بمحافظة مسندم. تهدف إلى تعزيز الوعي الصحي وتقديم المعلومات الطبية الموثوقة للمجتمع والكوادر الصحية.</p>
+      <p class="en-text">An annual periodic newsletter issued by the Directorate of Disease Surveillance and Prevention in Musandam Governorate. It aims to promote health awareness and provide reliable medical information to the community and healthcare professionals.</p>
+      <div class="hero-tagline ar-text">نحو مجتمع صحي وآمن</div>
+      <div class="hero-tagline en-text">Towards a Healthy and Safe Community</div>
+    </div>
+  </div>
+</section>
+
+<!-- Welcome Message -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">رسالة الترحيب</span>
+      <span class="section-tag en-text">Welcome Message</span>
+      <h2 class="section-title ar-text">أهلاً وسهلاً بكم</h2>
+      <h2 class="section-title en-text">Welcome</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="ar-text">أهلاً وسهلاً بكم في نشرة <strong>صدى مسندم الصحي</strong>، منصتنا الرسمية لتقديم آخر المستجدات والإنجازات في مجال الصحة العامة بمحافظة مسندم. تهدف هذه النشرة إلى إطلاع الكوادر الصحية في المحافظة على البرامج والمبادرات الصحية المهمة.</p>
+        <p class="ar-text">تعمل دائرة مراقبة الأمراض والوقاية منها على تعزيز الصحة العامة وحماية المجتمع من الأمراض المعدية وغير المعدية، من خلال برامج وقائية متكاملة وخدمات صحية متميزة.</p>
+        <p class="ar-text">نسعى من خلال هذه النشرة إلى بناء جسر من التواصل والمعرفة بين الدائرة والكوادر الصحية في المحافظة، وتعزيز ثقافة الوقاية والاهتمام بالصحة.</p>
+        <p class="en-text">Welcome to the <strong>Musandam Health Echo</strong> newsletter, our official platform for sharing the latest updates and achievements in public health in Musandam Governorate. This newsletter aims to inform healthcare professionals in the governorate about important health programs and initiatives.</p>
+        <p class="en-text">The Directorate of Disease Surveillance and Prevention works to promote public health and protect the community from communicable and non-communicable diseases through integrated preventive programs and distinguished health services.</p>
+        <p class="en-text">Through this newsletter, we seek to build a bridge of communication and knowledge between the directorate and healthcare professionals in the governorate, and to promote a culture of prevention and health awareness.</p>
+      </div>
+      <div class="about-card">
+        <h3 class="ar-text">📋 عن النشرة</h3>
+        <h3 class="en-text">📋 About the Newsletter</h3>
+        <p class="ar-text">نشرة صحية دورية سنوية رقمية، توفر معلومات صحية شاملة وتعزز الوقاية من الأمراض وتدعم العافية المجتمعية. تُعدّ مصدراً رئيسياً للأخبار الصحية الموثوقة والإرشادات في المنطقة.</p>
+        <p class="en-text">An annual digital health newsletter providing comprehensive health information, promoting disease prevention, and supporting community wellness. It serves as a leading source for reliable health news and guidance in the region.</p>
+        <br>
+        <p style="opacity:0.8; font-size:0.85rem;" class="ar-text">📅 يصدر مرة واحدة سنوياً | 🌐 ثنائي اللغة عربي/إنجليزي | 📱 متاح رقمياً</p>
+        <p style="opacity:0.8; font-size:0.85rem;" class="en-text">📅 Published annually | 🌐 Bilingual Arabic/English | 📱 Available digitally</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Director Message -->
+<section class="section section-alt director-section" id="director">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">كلمة المدير</span>
+      <span class="section-tag en-text">Director's Message</span>
+      <h2 class="section-title ar-text">كلمة مدير الدائرة</h2>
+      <h2 class="section-title en-text">Director's Message</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="director-card">
+      <div class="director-avatar">
+        <i class="fas fa-user-tie"></i>
+      </div>
+      <div class="director-content">
+        <h3 class="ar-text">مدير دائرة مراقبة الأمراض والوقاية منها</h3>
+        <h3 class="en-text">Director of Disease Surveillance & Control</h3>
+        <div class="director-title ar-text">محافظة مسندم — سلطنة عُمان</div>
+        <div class="director-title en-text">Musandam Governorate — Sultanate of Oman</div>
+        <p class="ar-text">يسعدني أن أرحب بكم في هذا الإصدار الجديد من نشرتنا الصحية <strong>"صدى مسندم الصحي"</strong>. خلال العام المنصرم، حققنا إنجازات ملموسة في مجال مراقبة الأمراض والوقاية منها، وعملنا بجد على تعزيز الصحة العامة وحماية مجتمعنا من الأمراض المعدية.</p>
+        <p class="ar-text">نحن ملتزمون برؤية محافظة خالية من الأمراض المعدية، وسنستمر في بذل الجهود لتحقيق هذا الهدف النبيل، انسجاماً مع توجيهات حكومة سلطنة عُمان ورؤية 2040 نحو مجتمع صحي ومزدهر.</p>
+        <p class="en-text">It is my pleasure to welcome you to this new edition of our health newsletter <strong>"Musandam Health Echo"</strong>. Throughout the past year, we have achieved tangible accomplishments in disease surveillance and prevention, working diligently to promote public health and protect our community.</p>
+        <p class="en-text">We are committed to the vision of a governorate free from communicable diseases, and we will continue our efforts to achieve this noble goal, in alignment with the Sultanate of Oman's government directives and Vision 2040.</p>
+        <div class="director-signature ar-text">مدير الدائرة — دائرة مراقبة الأمراض والوقاية منها</div>
+        <div class="director-signature en-text">Director — Directorate of Disease Surveillance and Prevention</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vision & Mission -->
+<section class="section" id="vision">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">الرؤية والرسالة</span>
+      <span class="section-tag en-text">Vision & Mission</span>
+      <h2 class="section-title ar-text">رؤيتنا ورسالتنا</h2>
+      <h2 class="section-title en-text">Our Vision & Mission</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card vision">
+        <span class="vm-icon">👁️</span>
+        <h3 class="ar-text">رؤيتنا</h3>
+        <h3 class="en-text">Our Vision</h3>
+        <div class="vm-en ar-text">Our Vision</div>
+        <div class="vm-en en-text">رؤيتنا</div>
+        <p class="ar-text">محافظة مسندم خالية من الأمراض المعدية وتحقيق صحة عامة مستدامة وآمنة للجميع، في إطار رؤية عُمان 2040 نحو مجتمع صحي ومزدهر.</p>
+        <p class="en-text">A Musandam Governorate free from communicable diseases with sustainable and safe public health for all, within the framework of Oman Vision 2040 towards a healthy and prosperous community.</p>
+      </div>
+      <div class="vm-card mission">
+        <span class="vm-icon">🎯</span>
+        <h3 class="ar-text">رسالتنا</h3>
+        <h3 class="en-text">Our Mission</h3>
+        <div class="vm-en ar-text">Our Mission</div>
+        <div class="vm-en en-text">رسالتنا</div>
+        <p class="ar-text">مراقبة الأمراض والوقاية منها وتنفيذ برامج صحية شاملة لحماية صحة المجتمع وتعزيز الممارسات الصحية الآمنة والوقائية بمحافظة مسندم.</p>
+        <p class="en-text">Surveillance and prevention of diseases, implementing comprehensive health programs to protect community health and promote safe and preventive health practices in Musandam Governorate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Organizational Structure -->
+<section class="section section-alt" id="structure">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">الهيكل التنظيمي</span>
+      <span class="section-tag en-text">Organizational Structure</span>
+      <h2 class="section-title ar-text">الهيكل التنظيمي للدائرة</h2>
+      <h2 class="section-title en-text">Directorate Organizational Structure</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="org-container">
+      <div class="org-head">
+        <div class="org-box ar-text">🏢 دائرة مراقبة الأمراض والوقاية منها — محافظة مسندم</div>
+        <div class="org-box en-text">🏢 Directorate of Disease Surveillance and Prevention — Musandam Governorate</div>
+      </div>
+      <div class="org-connector"></div>
+      <div class="org-departments">
+        <div class="org-dept">
+          <span class="dept-icon">🦠</span>
+          <div class="dept-name ar-text">الوقاية من الأمراض المعدية</div>
+          <div class="dept-name en-text">Communicable Disease Prevention</div>
+          <div class="dept-en ar-text">Communicable Disease Prevention</div>
+          <div class="dept-en en-text">الوقاية من الأمراض المعدية</div>
+        </div>
+        <div class="org-dept">
+          <span class="dept-icon">📊</span>
+          <div class="dept-name ar-text">الترصد المتكامل</div>
+          <div class="dept-name en-text">Integrated Surveillance</div>
+          <div class="dept-en ar-text">Integrated Surveillance</div>
+          <div class="dept-en en-text">الترصد المتكامل</div>
+        </div>
+        <div class="org-dept">
+          <span class="dept-icon">🛡️</span>
+          <div class="dept-name ar-text">الوقاية ومكافحة العدوى</div>
+          <div class="dept-name en-text">Infection Prevention & Control</div>
+          <div class="dept-en ar-text">Infection Prevention & Control</div>
+          <div class="dept-en en-text">الوقاية ومكافحة العدوى</div>
+        </div>
+        <div class="org-dept">
+          <span class="dept-icon">💊</span>
+          <div class="dept-name ar-text">الوقاية من الأمراض غير المعدية</div>
+          <div class="dept-name en-text">Non-Communicable Disease Prevention</div>
+          <div class="dept-en ar-text">Non-Communicable Disease Prevention</div>
+          <div class="dept-en en-text">الوقاية من الأمراض غير المعدية</div>
+        </div>
+        <div class="org-dept">
+          <span class="dept-icon">🌿</span>
+          <div class="dept-name ar-text">الصحة البيئية والمهنية</div>
+          <div class="dept-name en-text">Environmental & Occupational Health</div>
+          <div class="dept-en ar-text">Environmental & Occupational Health</div>
+          <div class="dept-en en-text">الصحة البيئية والمهنية</div>
+        </div>
+        <div class="org-dept">
+          <span class="dept-icon">💪</span>
+          <div class="dept-name ar-text">تعزيز الصحة</div>
+          <div class="dept-name en-text">Health Promotion</div>
+          <div class="dept-en ar-text">Health Promotion</div>
+          <div class="dept-en en-text">تعزيز الصحة</div>
+        </div>
+        <div class="org-dept">
+          <span class="dept-icon">🩺</span>
+          <div class="dept-name ar-text">فحص اللياقة الصحية</div>
+          <div class="dept-name en-text">Health Fitness Screening</div>
+          <div class="dept-en ar-text">Health Fitness Screening</div>
+          <div class="dept-en en-text">فحص اللياقة الصحية</div>
+        </div>
+        <div class="org-dept">
+          <span class="dept-icon">🚢</span>
+          <div class="dept-name ar-text">صحة المنافذ الحدودية والموانئ</div>
+          <div class="dept-name en-text">Border & Port Health</div>
+          <div class="dept-en ar-text">Border & Port Health</div>
+          <div class="dept-en en-text">صحة المنافذ الحدودية والموانئ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Key Achievements -->
+<section class="section" id="achievements">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">أبرز الإنجازات</span>
+      <span class="section-tag en-text">Key Achievements</span>
+      <h2 class="section-title ar-text">أبرز إنجازات العام المنصرم</h2>
+      <h2 class="section-title en-text">Key Achievements of the Past Year</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card">
+        <div class="achievement-icon"><i class="fas fa-syringe"></i></div>
+        <div class="achievement-stat">95%+</div>
+        <h4 class="ar-text">تغطية التطعيمات</h4>
+        <h4 class="en-text">Vaccination Coverage</h4>
+        <p class="ar-text">تنفيذ حملات تطعيم شاملة غطت أكثر من 95% من السكان المستهدفين في محافظة مسندم، مما عزز المناعة الجماعية وحمى المجتمع من الأمراض المعدية.</p>
+        <p class="en-text">Implementing comprehensive vaccination campaigns covering over 95% of the target population in Musandam Governorate, enhancing herd immunity and protecting the community.</p>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="achievement-stat">30%↓</div>
+        <h4 class="ar-text">تراجع الأمراض المعدية</h4>
+        <h4 class="en-text">Reduction in Communicable Diseases</h4>
+        <p class="ar-text">تقليل معدل الأمراض المعدية بنسبة 30% مقارنة بالعام السابق، نتيجة تفعيل نظام الترصد الصحي المتكامل وتطبيق البروتوكولات الوقائية الحديثة.</p>
+        <p class="en-text">Reducing communicable disease rates by 30% compared to the previous year, as a result of activating the integrated health surveillance system and implementing modern preventive protocols.</p>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon"><i class="fas fa-user-md"></i></div>
+        <div class="achievement-stat">150+</div>
+        <h4 class="ar-text">تدريب الكوادر الصحية</h4>
+        <h4 class="en-text">Healthcare Staff Training</h4>
+        <p class="ar-text">تدريب أكثر من 150 كادراً صحياً على أحدث معايير الوقاية ومكافحة العدوى، وتعزيز كفاءاتهم في التعامل مع الأمراض الناشئة والمستجدة.</p>
+        <p class="en-text">Training over 150 healthcare professionals on the latest infection prevention and control standards, enhancing their competencies in dealing with emerging and new diseases.</p>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon"><i class="fas fa-school"></i></div>
+        <div class="achievement-stat">25</div>
+        <h4 class="ar-text">برامج التوعية المدرسية</h4>
+        <h4 class="en-text">School Awareness Programs</h4>
+        <p class="ar-text">إطلاق برنامج التوعية الصحية في 25 مدرسة وجهة حكومية، بهدف نشر الثقافة الصحية وتعزيز السلوكيات الوقائية بين الطلاب والموظفين.</p>
+        <p class="en-text">Launching the health awareness program in 25 schools and government entities, aimed at spreading health culture and promoting preventive behaviors among students and employees.</p>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon"><i class="fas fa-network-wired"></i></div>
+        <div class="achievement-stat">✓</div>
+        <h4 class="ar-text">نظام الترصد المتكامل</h4>
+        <h4 class="en-text">Integrated Surveillance System</h4>
+        <p class="ar-text">تفعيل نظام الترصد الصحي المتكامل الذي يتيح رصد الأمراض المعدية في الوقت الفعلي وإصدار التنبيهات المبكرة للاستجابة السريعة.</p>
+        <p class="en-text">Activating the integrated health surveillance system that enables real-time monitoring of communicable diseases and issuing early warnings for rapid response.</p>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="achievement-stat">✓</div>
+        <h4 class="ar-text">خطط الاستجابة السريعة</h4>
+        <h4 class="en-text">Rapid Response Plans</h4>
+        <p class="ar-text">تطوير وتحديث خطط الاستجابة السريعة للأمراض الناشئة والطوارئ الصحية، وإجراء تدريبات محاكاة لاختبار الجاهزية والكفاءة التشغيلية.</p>
+        <p class="en-text">Developing and updating rapid response plans for emerging diseases and health emergencies, conducting simulation exercises to test readiness and operational efficiency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Photo Gallery -->
+<section class="section section-alt" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">معرض الصور</span>
+      <span class="section-tag en-text">Photo Gallery</span>
+      <h2 class="section-title ar-text">معرض الصور والفعاليات</h2>
+      <h2 class="section-title en-text">Photo Gallery & Events</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background: linear-gradient(135deg, #0d6b4f, #1a8a65);">
+        <div class="gallery-placeholder">
+          <i class="fas fa-syringe"></i>
+          <span class="ar-text">حملة التطعيم الشاملة 2025</span>
+          <span class="en-text">Comprehensive Vaccination Campaign 2025</span>
+        </div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #0e8a7a, #1aafa0);">
+        <div class="gallery-placeholder">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <span class="ar-text">ورشة تدريب الكوادر الصحية</span>
+          <span class="en-text">Healthcare Staff Training Workshop</span>
+        </div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #c9a227, #e8c547);">
+        <div class="gallery-placeholder">
+          <i class="fas fa-school"></i>
+          <span class="ar-text">برنامج التوعية المدرسية</span>
+          <span class="en-text">School Awareness Program</span>
+        </div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #084d39, #0d6b4f);">
+        <div class="gallery-placeholder">
+          <i class="fas fa-microscope"></i>
+          <span class="ar-text">فحوصات الترصد الصحي</span>
+          <span class="en-text">Health Surveillance Screenings</span>
+        </div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #1a6b5a, #2a9a80);">
+        <div class="gallery-placeholder">
+          <i class="fas fa-hands-helping"></i>
+          <span class="ar-text">فعاليات اليوم العالمي للصحة</span>
+          <span class="en-text">World Health Day Events</span>
+        </div>
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Next Year Plan -->
+<section class="section" id="plan">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">خطة العام القادم</span>
+      <span class="section-tag en-text">Next Year's Plan</span>
+      <h2 class="section-title ar-text">خطة العام القادم: المبادرات والفعاليات</h2>
+      <h2 class="section-title en-text">Next Year's Plan: Initiatives & Events</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-card">
+        <div class="plan-icon"><i class="fas fa-project-diagram"></i></div>
+        <div>
+          <h4 class="ar-text">توسيع شبكة الترصد الصحي</h4>
+          <h4 class="en-text">Expanding Health Surveillance Network</h4>
+          <p class="ar-text">تطوير وتوسيع شبكة الترصد الصحي الإلكتروني لتغطية جميع المرافق الصحية في المحافظة وتحسين سرعة الاستجابة.</p>
+          <p class="en-text">Developing and expanding the electronic health surveillance network to cover all health facilities in the governorate and improve response speed.</p>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-icon"><i class="fas fa-bullhorn"></i></div>
+        <div>
+          <h4 class="ar-text">حملات توعية مجتمعية مكثفة</h4>
+          <h4 class="en-text">Intensive Community Awareness Campaigns</h4>
+          <p class="ar-text">إطلاق حملات توعية صحية مكثفة تستهدف مختلف شرائح المجتمع، مع التركيز على الأمراض المزمنة والوقاية منها.</p>
+          <p class="en-text">Launching intensive health awareness campaigns targeting various community segments, focusing on chronic diseases and their prevention.</p>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div>
+          <h4 class="ar-text">برامج تدريب متقدمة للكوادر</h4>
+          <h4 class="en-text">Advanced Training Programs for Staff</h4>
+          <p class="ar-text">تنفيذ برامج تدريبية متقدمة للكوادر الصحية في مجالات الترصد الوبائي ومكافحة العدوى والاستجابة للطوارئ الصحية.</p>
+          <p class="en-text">Implementing advanced training programs for healthcare staff in epidemiological surveillance, infection control, and health emergency response.</p>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-icon"><i class="fas fa-mobile-alt"></i></div>
+        <div>
+          <h4 class="ar-text">تطوير منصة رقمية صحية</h4>
+          <h4 class="en-text">Developing a Digital Health Platform</h4>
+          <p class="ar-text">إطلاق منصة رقمية متكاملة تتيح للمجتمع الوصول إلى المعلومات الصحية والخدمات الوقائية بسهولة ويسر.</p>
+          <p class="en-text">Launching an integrated digital platform that allows the community to easily access health information and preventive services.</p>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-icon"><i class="fas fa-handshake"></i></div>
+        <div>
+          <h4 class="ar-text">شراكات صحية استراتيجية</h4>
+          <h4 class="en-text">Strategic Health Partnerships</h4>
+          <p class="ar-text">تعزيز الشراكات مع المنظمات الصحية الدولية والمحلية لتبادل الخبرات وتطبيق أفضل الممارسات في مجال الصحة العامة.</p>
+          <p class="en-text">Strengthening partnerships with international and local health organizations to exchange expertise and apply best practices in public health.</p>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-icon"><i class="fas fa-leaf"></i></div>
+        <div>
+          <h4 class="ar-text">برنامج الصحة البيئية المستدامة</h4>
+          <h4 class="en-text">Sustainable Environmental Health Program</h4>
+          <p class="ar-text">تنفيذ برنامج شامل للصحة البيئية يهدف إلى تحسين جودة البيئة الصحية في المحافظة والحد من العوامل البيئية المسببة للأمراض.</p>
+          <p class="en-text">Implementing a comprehensive environmental health program aimed at improving the health environment quality in the governorate and reducing disease-causing environmental factors.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Health News -->
+<section class="section section-alt" id="news">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">آخر الأخبار</span>
+      <span class="section-tag en-text">Latest News</span>
+      <h2 class="section-title ar-text">آخر الأخبار الصحية</h2>
+      <h2 class="section-title en-text">Latest Health News</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-img"><i class="fas fa-virus-slash"></i></div>
+        <div class="news-body">
+          <span class="news-tag ar-text">🦠 الأمراض المعدية</span>
+          <span class="news-tag en-text">🦠 Communicable Diseases</span>
+          <h4 class="ar-text">تعزيز الاستعداد لمواجهة الأمراض الناشئة في المحافظة</h4>
+          <h4 class="en-text">Enhancing Preparedness for Emerging Diseases in the Governorate</h4>
+          <p class="ar-text">تواصل الدائرة جهودها في تعزيز الاستعداد والجاهزية لمواجهة أي تهديدات صحية ناشئة، من خلال تحديث البروتوكولات وتدريب الكوادر.</p>
+          <p class="en-text">The directorate continues its efforts to enhance preparedness and readiness to face any emerging health threats, through updating protocols and training staff.</p>
+          <div class="news-date"><i class="fas fa-calendar"></i> <span>يناير 2026 | January 2026</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img" style="background: linear-gradient(135deg, #0e8a7a, #1aafa0);"><i class="fas fa-heartbeat"></i></div>
+        <div class="news-body">
+          <span class="news-tag ar-text">💊 الأمراض المزمنة</span>
+          <span class="news-tag en-text">💊 Chronic Diseases</span>
+          <h4 class="ar-text">إطلاق برنامج الكشف المبكر عن الأمراض غير المعدية</h4>
+          <h4 class="en-text">Launching Early Detection Program for Non-Communicable Diseases</h4>
+          <p class="ar-text">أطلقت الدائرة برنامجاً شاملاً للكشف المبكر عن الأمراض غير المعدية كالسكري وأمراض القلب، يستهدف المجموعات الأكثر عرضة للخطر.</p>
+          <p class="en-text">The directorate launched a comprehensive early detection program for non-communicable diseases such as diabetes and heart disease, targeting the most at-risk groups.</p>
+          <div class="news-date"><i class="fas fa-calendar"></i> <span>فبراير 2026 | February 2026</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img" style="background: linear-gradient(135deg, #c9a227, #e8c547);"><i class="fas fa-school"></i></div>
+        <div class="news-body">
+          <span class="news-tag ar-text">📚 التوعية المدرسية</span>
+          <span class="news-tag en-text">📚 School Awareness</span>
+          <h4 class="ar-text">نجاح برنامج الصحة المدرسية في مسندم</h4>
+          <h4 class="en-text">Success of School Health Program in Musandam</h4>
+          <p class="ar-text">حقق برنامج الصحة المدرسية نتائج إيجابية ملحوظة في رفع مستوى الوعي الصحي بين الطلاب وتعزيز السلوكيات الصحية السليمة.</p>
+          <p class="en-text">The school health program achieved notable positive results in raising health awareness among students and promoting healthy behaviors.</p>
+          <div class="news-date"><i class="fas fa-calendar"></i> <span>مارس 2026 | March 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Health Tips -->
+<section class="section" id="tips">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">نصائح صحية</span>
+      <span class="section-tag en-text">Health Tips</span>
+      <h2 class="section-title ar-text">نصائح صحية للكوادر الطبية</h2>
+      <h2 class="section-title en-text">Health Tips for Healthcare Professionals</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon"><i class="fas fa-hands-wash"></i></div>
+        <h4 class="ar-text">🧼 نظافة اليدين</h4>
+        <h4 class="en-text">🧼 Hand Hygiene</h4>
+        <p class="ar-text">غسل اليدين بانتظام بالماء والصابون لمدة 20 ثانية على الأقل، خاصة قبل وبعد التعامل مع المرضى وبعد خلع القفازات.</p>
+        <p class="en-text">Wash hands regularly with soap and water for at least 20 seconds, especially before and after patient contact and after removing gloves.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon"><i class="fas fa-shield-virus"></i></div>
+        <h4 class="ar-text">🥼 معدات الوقاية الشخصية</h4>
+        <h4 class="en-text">🥼 Personal Protective Equipment</h4>
+        <p class="ar-text">استخدام معدات الحماية الشخصية المناسبة (القفازات، الكمامات، الملابس الواقية) حسب نوع العدوى ومستوى الخطر.</p>
+        <p class="en-text">Use appropriate personal protective equipment (gloves, masks, protective clothing) based on infection type and risk level.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon"><i class="fas fa-syringe"></i></div>
+        <h4 class="ar-text">💉 الالتزام بالتطعيمات</h4>
+        <h4 class="en-text">💉 Vaccination Compliance</h4>
+        <p class="ar-text">الحفاظ على التطعيمات الدورية والتحديثات اللازمة لضمان المناعة الشخصية وحماية المرضى والزملاء.</p>
+        <p class="en-text">Maintain regular vaccinations and necessary updates to ensure personal immunity and protect patients and colleagues.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <h4 class="ar-text">🚨 الإبلاغ الفوري</h4>
+        <h4 class="en-text">🚨 Immediate Reporting</h4>
+        <p class="ar-text">الإبلاغ الفوري عن أي حالات مشبوهة أو أعراض غير عادية للسلطات الصحية المختصة دون تأخير لضمان الاستجابة السريعة.</p>
+        <p class="en-text">Immediately report any suspected cases or unusual symptoms to competent health authorities without delay to ensure rapid response.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon"><i class="fas fa-book-medical"></i></div>
+        <h4 class="ar-text">📚 التطوير المهني</h4>
+        <h4 class="en-text">📚 Professional Development</h4>
+        <p class="ar-text">المشاركة المستمرة في برامج التدريب والتطوير المهني لتحديث المعارف والمهارات ومواكبة أحدث التطورات في مجال الصحة العامة.</p>
+        <p class="en-text">Continuous participation in training and professional development programs to update knowledge and skills and keep up with the latest developments in public health.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon"><i class="fas fa-brain"></i></div>
+        <h4 class="ar-text">🧠 الصحة النفسية</h4>
+        <h4 class="en-text">🧠 Mental Health</h4>
+        <p class="ar-text">الاهتمام بالصحة النفسية والتوازن بين العمل والحياة الشخصية، وطلب الدعم النفسي عند الحاجة للحفاظ على الأداء المهني الأمثل.</p>
+        <p class="en-text">Pay attention to mental health and work-life balance, and seek psychological support when needed to maintain optimal professional performance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Public Awareness -->
+<section class="section section-alt" id="awareness">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">التوعية العامة</span>
+      <span class="section-tag en-text">Public Awareness</span>
+      <h2 class="section-title ar-text">التوعية العامة: أسس الحياة الصحية</h2>
+      <h2 class="section-title en-text">Public Awareness: Foundations of Healthy Living</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="awareness-grid">
+      <div class="awareness-card">
+        <div class="awareness-header">
+          <div class="awareness-icon"><i class="fas fa-running"></i></div>
+          <div>
+            <h3 class="ar-text">النشاط البدني</h3>
+            <h3 class="en-text">Physical Activity</h3>
+            <div class="awareness-en ar-text">Physical Activity</div>
+            <div class="awareness-en en-text">النشاط البدني</div>
+          </div>
+        </div>
+        <ul class="awareness-list">
+          <li class="ar-text">ممارسة 30 دقيقة من النشاط البدني المعتدل يومياً على الأقل</li>
+          <li class="en-text">Practice at least 30 minutes of moderate physical activity daily</li>
+          <li class="ar-text">المشي السريع أو السباحة أو ركوب الدراجة من أفضل التمارين</li>
+          <li class="en-text">Brisk walking, swimming, or cycling are among the best exercises</li>
+          <li class="ar-text">تقليل وقت الجلوس المطوّل والحركة بانتظام خلال اليوم</li>
+          <li class="en-text">Reduce prolonged sitting and move regularly throughout the day</li>
+          <li class="ar-text">النشاط البدني يقلل خطر الإصابة بأمراض القلب والسكري والسمنة</li>
+          <li class="en-text">Physical activity reduces the risk of heart disease, diabetes, and obesity</li>
+        </ul>
+      </div>
+      <div class="awareness-card">
+        <div class="awareness-header">
+          <div class="awareness-icon"><i class="fas fa-apple-alt"></i></div>
+          <div>
+            <h3 class="ar-text">التغذية السليمة</h3>
+            <h3 class="en-text">Proper Nutrition</h3>
+            <div class="awareness-en ar-text">Proper Nutrition</div>
+            <div class="awareness-en en-text">التغذية السليمة</div>
+          </div>
+        </div>
+        <ul class="awareness-list">
+          <li class="ar-text">تناول غذاء متوازن غني بالفواكه والخضروات والحبوب الكاملة</li>
+          <li class="en-text">Eat a balanced diet rich in fruits, vegetables, and whole grains</li>
+          <li class="ar-text">تقليل تناول الملح والسكر والدهون المشبعة والمعالجة</li>
+          <li class="en-text">Reduce intake of salt, sugar, saturated and processed fats</li>
+          <li class="ar-text">شرب كميات كافية من الماء يومياً (8 أكواب على الأقل)</li>
+          <li class="en-text">Drink adequate amounts of water daily (at least 8 glasses)</li>
+          <li class="ar-text">التغذية السليمة تعزز المناعة وتقي من الأمراض المزمنة</li>
+          <li class="en-text">Proper nutrition boosts immunity and protects against chronic diseases</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Resources -->
+<section class="section" id="resources">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">الموارد والمصادر</span>
+      <span class="section-tag en-text">Resources & Links</span>
+      <h2 class="section-title ar-text">الروابط والمصادر المهمة</h2>
+      <h2 class="section-title en-text">Important Links & Resources</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="resources-grid">
+      <a href="https://www.moh.gov.om" target="_blank" class="resource-card" style="color:inherit;">
+        <span class="resource-icon">🏥</span>
+        <h4 class="ar-text">وزارة الصحة العُمانية</h4>
+        <h4 class="en-text">Oman Ministry of Health</h4>
+        <p class="ar-text">الموقع الرسمي لوزارة الصحة</p>
+        <p class="en-text">Official MOH Website</p>
+      </a>
+      <a href="https://www.who.int/ar" target="_blank" class="resource-card" style="color:inherit;">
+        <span class="resource-icon">🌍</span>
+        <h4 class="ar-text">منظمة الصحة العالمية</h4>
+        <h4 class="en-text">World Health Organization</h4>
+        <p class="ar-text">WHO — الموقع الرسمي</p>
+        <p class="en-text">WHO — Official Website</p>
+      </a>
+      <a href="https://www.cdc.gov" target="_blank" class="resource-card" style="color:inherit;">
+        <span class="resource-icon">🔬</span>
+        <h4 class="ar-text">مركز السيطرة على الأمراض</h4>
+        <h4 class="en-text">Centers for Disease Control</h4>
+        <p class="ar-text">CDC — الولايات المتحدة</p>
+        <p class="en-text">CDC — United States</p>
+      </a>
+      <a href="https://www.emro.who.int/ar" target="_blank" class="resource-card" style="color:inherit;">
+        <span class="resource-icon">🌐</span>
+        <h4 class="ar-text">WHO المكتب الإقليمي للشرق الأوسط</h4>
+        <h4 class="en-text">WHO EMRO Regional Office</h4>
+        <p class="ar-text">المكتب الإقليمي لشرق المتوسط</p>
+        <p class="en-text">Eastern Mediterranean Regional Office</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">الأسئلة الشائعة</span>
+      <span class="section-tag en-text">FAQ</span>
+      <h2 class="section-title ar-text">الأسئلة الشائعة</h2>
+      <h2 class="section-title en-text">Frequently Asked Questions</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span class="ar-text">ما هي أهداف دائرة مراقبة الأمراض والوقاية منها؟</span>
+          <span class="en-text">What are the objectives of the Disease Surveillance and Prevention Directorate?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p class="ar-text">تهدف الدائرة إلى حماية صحة المجتمع من خلال مراقبة الأمراض المعدية والوقاية منها، وتنفيذ برامج صحية شاملة، وتعزيز الوعي الصحي، وتطوير كفاءات الكوادر الصحية، والاستجابة السريعة للطوارئ الصحية.</p>
+            <p class="en-text">The directorate aims to protect community health through monitoring and prevention of communicable diseases, implementing comprehensive health programs, promoting health awareness, developing healthcare staff competencies, and rapid response to health emergencies.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span class="ar-text">كيف يمكن الإبلاغ عن حالة مشبوهة؟</span>
+          <span class="en-text">How can I report a suspected case?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p class="ar-text">يمكن التواصل مباشرة عبر الهاتف أو البريد الإلكتروني أو تطبيق واتساب خلال ساعات العمل الرسمية. كما يمكن التوجه مباشرة إلى أقرب مرفق صحي أو الاتصال بغرفة العمليات الصحية على مدار الساعة.</p>
+            <p class="en-text">You can contact us directly via phone, email, or WhatsApp during official working hours. You can also go directly to the nearest health facility or call the health operations room around the clock.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span class="ar-text">متى تصدر النشرة الصحية؟</span>
+          <span class="en-text">When is the health newsletter published?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p class="ar-text">تصدر نشرة "صدى مسندم الصحي" مرة واحدة سنوياً، وتتضمن ملخصاً شاملاً لإنجازات الدائرة وأبرز الأنشطة والبرامج الصحية خلال العام المنصرم، إلى جانب خطة العام القادم.</p>
+            <p class="en-text">The "Musandam Health Echo" newsletter is published once a year, containing a comprehensive summary of the directorate's achievements and key health activities and programs during the past year, along with the plan for the coming year.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span class="ar-text">كيف يمكن الاشتراك في النشرة؟</span>
+          <span class="en-text">How can I subscribe to the newsletter?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p class="ar-text">يمكن الاشتراك في النشرة الإلكترونية من خلال تعبئة نموذج الاشتراك أدناه بإدخال بريدك الإلكتروني، أو التواصل مع الدائرة مباشرة عبر وسائل الاتصال المتاحة.</p>
+            <p class="en-text">You can subscribe to the electronic newsletter by filling out the subscription form below by entering your email address, or by contacting the directorate directly through the available communication channels.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span class="ar-text">ما هي خدمات الدائرة المتاحة للمجتمع؟</span>
+          <span class="en-text">What services does the directorate provide to the community?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p class="ar-text">تقدم الدائرة طيفاً واسعاً من الخدمات تشمل: التطعيمات الوقائية، فحوصات الترصد الصحي، برامج التوعية الصحية، فحص اللياقة الصحية، خدمات صحة المنافذ الحدودية، والاستشارات الصحية المتخصصة.</p>
+            <p class="en-text">The directorate provides a wide range of services including: preventive vaccinations, health surveillance screenings, health awareness programs, health fitness screenings, border and port health services, and specialized health consultations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Subscribe -->
+<section class="subscribe-section" id="subscribe">
+  <div class="container">
+    <h2 class="ar-text">📧 اشترك في النشرة الإلكترونية</h2>
+    <h2 class="en-text">📧 Subscribe to Our Newsletter</h2>
+    <p class="ar-text">كن أول من يتلقى آخر المستجدات والمعلومات الصحية من دائرة مراقبة الأمراض والوقاية منها</p>
+    <p class="en-text">Be the first to receive the latest updates and health information from the Directorate of Disease Surveillance and Prevention</p>
+    <div class="subscribe-form">
+      <input type="email" class="subscribe-input" placeholder="أدخل بريدك الإلكتروني | Enter your email" id="emailInput">
+      <button class="subscribe-btn" onclick="handleSubscribe()">
+        <span class="ar-text">اشترك الآن</span>
+        <span class="en-text">Subscribe</span>
+      </button>
+    </div>
+    <div id="subscribeMsg" style="margin-top:16px; color:var(--gold-light); font-weight:700; display:none;"></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag ar-text">تواصل معنا</span>
+      <span class="section-tag en-text">Contact Us</span>
+      <h2 class="section-title ar-text">تواصل معنا</h2>
+      <h2 class="section-title en-text">Contact Us</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon email"><i class="fas fa-envelope"></i></div>
+        <h4 class="ar-text">البريد الإلكتروني</h4>
+        <h4 class="en-text">Email</h4>
+        <p>XXXXXXXX</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon phone"><i class="fas fa-phone-alt"></i></div>
+        <h4 class="ar-text">الهاتف المباشر</h4>
+        <h4 class="en-text">Direct Phone</h4>
+        <p>XXXXXXX</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
+        <h4 class="ar-text">واتساب</h4>
+        <h4 class="en-text">WhatsApp</h4>
+        <p>XXXXXXX</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing Statement -->
+<section class="closing-section">
+  <div class="container">
+    <div class="closing-card">
+      <span class="closing-icon">💚</span>
+      <h3 class="ar-text">كلمة ختامية</h3>
+      <h3 class="en-text">Closing Statement</h3>
+      <p class="ar-text">نشكركم على متابعتكم المستمرة لنشرة "صدى مسندم الصحي". نرحب بملاحظاتكم واقتراحاتكم لتحسين الإصدارات القادمة، فرأيكم يُلهمنا ويدفعنا نحو التميز والتطوير المستمر. معاً نحو مجتمع صحي وآمن، وتحقيقاً لرؤية عُمان 2040.</p>
+      <p class="en-text">Thank you for your continued follow-up of the "Musandam Health Echo" newsletter. We welcome your feedback and suggestions to improve future editions, as your opinion inspires us and drives us towards excellence and continuous development. Together towards a healthy and safe community, in fulfillment of Oman Vision 2040.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-divider"></div>
+    <div class="footer-text">
+      <div class="ar-text">جميع الحقوق محفوظة © 2026 — دائرة مراقبة الأمراض والوقاية منها — محافظة مسندم — سلطنة عُمان</div>
+      <div class="en-text">All Rights Reserved © 2026 — Directorate of Disease Surveillance and Prevention — Musandam Governorate — Sultanate of Oman</div>
+      <br>
+      <div>Directorate of Disease Surveillance and Prevention | دائرة مراقبة الأمراض والوقاية منها</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Language Toggle
+  function setLang(lang) {
+    const body = document.body;
+    const btnAr = document.getElementById('btnAr');
+    const btnEn = document.getElementById('btnEn');
+    const arOnlyElements = document.querySelectorAll('.ar-only');
+    const enOnlyElements = document.querySelectorAll('.en-only');
+    
+    if (lang === 'en') {
+      body.classList.add('en-mode');
+      body.setAttribute('dir', 'ltr');
+      body.setAttribute('lang', 'en');
+      btnEn.classList.add('active');
+      btnAr.classList.remove('active');
+      arOnlyElements.forEach(el => el.style.display = 'none');
+      enOnlyElements.forEach(el => el.style.display = 'flex');
+    } else {
+      body.classList.remove('en-mode');
+      body.setAttribute('dir', 'rtl');
+      body.setAttribute('lang', 'ar');
+      btnAr.classList.add('active');
+      btnEn.classList.remove('active');
+      arOnlyElements.forEach(el => el.style.display = 'flex');
+      enOnlyElements.forEach(el => el.style.display = 'none');
+    }
+  }
+
+  // FAQ Toggle
+  function toggleFaq(el) {
+    const answer = el.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('active'));
+    // Open clicked if was closed
+    if (!isOpen) {
+      answer.classList.add('open');
+      el.classList.add('active');
+    }
+  }
+
+  // Subscribe
+  function handleSubscribe() {
+    const email = document.getElementById('emailInput').value;
+    const msg = document.getElementById('subscribeMsg');
+    const isAr = !document.body.classList.contains('en-mode');
+    if (!email || !email.includes('@')) {
+      msg.style.display = 'block';
+      msg.style.color = '#ff6b6b';
+      msg.textContent = isAr ? '⚠️ يرجى إدخال بريد إلكتروني صحيح' : '⚠️ Please enter a valid email address';
+      return;
+    }
+    msg.style.display = 'block';
+    msg.style.color = 'var(--gold-light)';
+    msg.textContent = isAr ? '✅ تم الاشتراك بنجاح! شكراً لك.' : '✅ Successfully subscribed! Thank you.';
+    document.getElementById('emailInput').value = '';
+    setTimeout(() => { msg.style.display = 'none'; }, 4000);
+  }
+
+  // Scroll Progress
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('scrollProgress').style.height = progress + '%';
+    // Back to top
+    const btn = document.getElementById('backToTop');
+    if (scrollTop > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.achievement-card, .tip-card, .news-card, .plan-card, .vm-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
